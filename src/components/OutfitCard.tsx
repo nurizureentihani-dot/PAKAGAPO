@@ -10,6 +10,8 @@ const FLAGSHIP_PHOTO_IDS = new Set([
   'outfit-mc-03',
   'outfit-ls-04',
   'outfit-eo-05',
+  'outfit-eo-12',
+  'outfit-eo-20',
 ]);
 
 interface OutfitCardProps {
@@ -38,12 +40,18 @@ export function OutfitCard({
     >
       <div>
         {showPhoto ? (
-          <div className="relative aspect-[3/4] bg-[#F1F0EC] overflow-hidden">
+          <div
+            className={`relative aspect-[3/4] overflow-hidden ${
+              outfit.id === 'outfit-eo-20' ? 'bg-[#E4E4E4]' : 'bg-[#F1F0EC]'
+            }`}
+          >
             <img
               src={outfit.imagePath}
               alt={`${outfit.title} editorial campus lookbook flat-lay`}
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
+              className={`w-full h-full ${
+                outfit.id === 'outfit-eo-20' ? 'object-contain' : 'object-cover'
+              }`}
             />
           </div>
         ) : (

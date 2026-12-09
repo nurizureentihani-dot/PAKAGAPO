@@ -26,6 +26,7 @@ test('subscription tier enforces 3 suggestions for free and 5 for premium', () =
   for (const outfit of freeOutfits) {
     assert.equal(outfit.totalSavingsRM, 0);
     assert.ok(outfit.items.every((item) => !item.isPartnerDiscounted));
+    assert.ok(outfit.hijabSuggestion);
     assert.ok(outfit.hijabSuggestion.shadeName.length > 0);
     assert.ok(outfit.hijabSuggestion.fabric.length > 0);
     assert.ok(outfit.hijabSuggestion.styleTip.length > 0);
@@ -42,6 +43,7 @@ test('subscription tier enforces 3 suggestions for free and 5 for premium', () =
   });
   assert.equal(premiumOutfits.length, 5);
   for (const outfit of premiumOutfits) {
+    assert.ok(outfit.hijabSuggestion);
     assert.ok(outfit.hijabSuggestion.shadeName.length > 0);
   }
 });

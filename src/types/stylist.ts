@@ -44,7 +44,12 @@ export type StoreName =
   | 'Brands Outlet'
   | 'Uniqlo'
   | 'F.O.S'
-  | 'Muji';
+  | 'Muji'
+  | 'MOSSDOOM'
+  | 'H&M'
+  | 'ATIKOTA'
+  | 'DR. CARDIN'
+  | 'TiktokShop';
 
 export type PartnerFilterMode = 'all' | 'partners-only' | 'Panda Eyes' | 'Brands Outlet';
 
@@ -130,7 +135,7 @@ export interface OutfitTemplate {
   paletteId: Exclude<ColorPaletteId, 'all-classic'>;
   complianceNote: string;
   weatherNote: string;
-  hijabSuggestion: HijabSuggestion;
+  hijabSuggestion?: HijabSuggestion;
   items: OutfitItem[];
 }
 
@@ -151,7 +156,7 @@ export interface OutfitSuggestion {
   palette: PaletteOption;
   complianceNote: string;
   weatherNote: string;
-  hijabSuggestion: HijabSuggestion;
+  hijabSuggestion?: HijabSuggestion;
   compliantGuidelines: UniversityGuidelineId[];
   weatherFit: WeatherConditionId[];
   items: PricedOutfitItem[];

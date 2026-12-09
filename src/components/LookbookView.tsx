@@ -11,6 +11,8 @@ const FLAGSHIP_PHOTO_IDS = new Set([
   'outfit-mc-03',
   'outfit-ls-04',
   'outfit-eo-05',
+  'outfit-eo-12',
+  'outfit-eo-20',
 ]);
 
 interface LookbookViewProps {
@@ -190,12 +192,22 @@ export function LookbookView({
               >
                 <div>
                   {showPhoto ? (
-                    <div className="relative aspect-[4/3] bg-[#F1F0EC] overflow-hidden">
+                    <div
+                      className={`relative aspect-[4/3] overflow-hidden ${
+                        entry.outfit.id === 'outfit-eo-20'
+                          ? 'bg-[#E5E5E5] p-2.5'
+                          : 'bg-[#F1F0EC]'
+                      }`}
+                    >
                       <img
                         src={entry.outfit.imagePath}
                         alt={entry.outfit.title}
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
+                        className={`w-full h-full ${
+                          entry.outfit.id === 'outfit-eo-20'
+                            ? 'object-contain'
+                            : 'object-cover'
+                        }`}
                       />
                     </div>
                   ) : (
